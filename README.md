@@ -9,7 +9,7 @@ The paper, its code and the original Lean files are in
 [pml777/collatz-cycle-bound](https://github.com/pml777/collatz-cycle-bound)
 (tag `v1.0`, folder `lean/`). This repository ports those files to Lean
 v4.37.1 and Mathlib v4.37.1 with the module system, and adds the
-record-row corollary `third_grid_bounds`.
+row 2 corollary `third_grid_bounds`.
 
 ## What is proved
 
@@ -27,7 +27,7 @@ Test 2 the field `low`).
 * `Collatz.RotatingCut.cycle_bounds`: for a cycle `T^[n] x = x` that stays at
   or above `D`, `n * h ≤ q * count n x`. If moreover `q * H = h * P + 1` and
   `count n x * P < n * H`, then `q ≤ n` and `h ≤ count n x`.
-* `Collatz.RotatingCut.third_grid_bounds`: the case of the paper's record row,
+* `Collatz.RotatingCut.third_grid_bounds`: the case of the paper's row 2,
   `q = 2605281674813`, `h = 1643749725074`, `P = 1193652440098`,
   `H = 753110839881`.
 
@@ -44,7 +44,7 @@ The paper's corollary, that every nontrivial positive Collatz cycle has at
 least 1,643,749,725,074 odd terms and 2,605,281,674,813 shortcut steps, needs
 three inputs that this formalization takes as hypotheses:
 
-1. **The two tests for the record grid** (`G : Grid …`). The paper checks them
+1. **The two tests for row 2** (`G : Grid …`). The paper checks them
    by computation, with external programs in
    [pml777/collatz-cycle-bound](https://github.com/pml777/collatz-cycle-bound).
 2. **The floor** (hypothesis `a`). A nontrivial cycle stays at or above
