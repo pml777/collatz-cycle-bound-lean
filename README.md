@@ -1,5 +1,7 @@
 # Rotating cuts and the length of Collatz cycles: the Lean deduction
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000057.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000057) · Paper: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25468478.svg)](https://doi.org/10.5281/zenodo.25468478)
+
 This repository holds the Lean 4 proof of the deduction in the paper
 "A rotating-cut method and a new lower bound for the length of Collatz cycles"
 by P. Levchenko (2026), [doi:10.5281/zenodo.25468478](https://doi.org/10.5281/zenodo.25468478).
