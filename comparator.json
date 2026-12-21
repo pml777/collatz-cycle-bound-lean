@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Collatz.RotatingCut.floor",
+    "Collatz.RotatingCut.cycle_bounds",
+    "Collatz.RotatingCut.third_grid_bounds"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

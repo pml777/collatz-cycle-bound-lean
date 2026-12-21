@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rotating cuts and a conditional lower bound for the length of Collatz cycles"
+  description: >-
+    Lean 4 formalization of the deduction in the rotating-cut method for
+    Collatz cycles. T is the shortcut Collatz map on the natural numbers,
+    T(n) = n/2 for even n and (3n+1)/2 for odd n, and count p x is the number
+    of odd terms among the first p terms of the orbit of x. A Grid packages a
+    floor D, a row (q, h) with h < q, a scale W, a level K, a horizon L and
+    cuts b(0), ..., b(q-1), together with a band condition and two finite
+    tests. The theorem floor shows that if the orbit of x stays at or above D
+    through step p + L and does not end below its start, then
+    p h <= q count(p, x). The theorem cycle_bounds applies this to a cycle
+    T^n(x) = x that stays at or above D: then n h <= q count(n, x), and if
+    moreover q H = h P + 1 and count(n, x) P < n H, the cycle has at least q
+    steps and at least h odd terms. The theorem third_grid_bounds is the case
+    of the record row q = 2605281674813, h = 1643749725074,
+    P = 1193652440098, H = 753110839881. All three results are conditional:
+    the band condition and the two tests for the record grid, the fact that a
+    nontrivial cycle stays at or above 2^71, and the inequality
+    count(n, x) P < n H enter as hypotheses and are not proved in Lean. The
+    accompanying paper verifies the tests by computation and uses Barina's
+    convergence verification below 2^71 and the bound
+    log 2 / log 3 < H / P to conclude that every nontrivial positive Collatz
+    cycle has at least 1643749725074 odd terms and 2605281674813 shortcut
+    steps; that conclusion is not formalized here.
+  authors:
+    - "P. Levchenko"
+  responsible_maintainers:
+    - "P. Levchenko"
+  license: "MIT"
+
+sources:
+  - title: "A rotating-cut method and a new lower bound for the length of Collatz cycles"
+    authors:
+      - "P. Levchenko"
+    id: "https://doi.org/10.5281/zenodo.25468478"
+    type: "paper"
+    location: >-
+      Theorem 1 (Rotating cuts), Section 3 (From the step inequality to a
+      length bound), Corollary 2 and Table 1 (record row)
+    relationship: "formalizes"
+    note: >-
+      Unrefereed preprint. The paper and the original Lean files (folder lean/
+      of https://github.com/pml777/collatz-cycle-bound at tag v1.0, Lean 4.19.0)
+      were written together. This repository ports those files to the Lean
+      module system and adds third_grid_bounds.
+    author_endorsement: "participated"
+  - title: "Improved verification limit for the convergence of the Collatz conjecture"
+    authors:
+      - "David Barina"
+    id: "https://doi.org/10.1007/s11227-025-07337-0"
+    type: "paper"
+    location: "Section 6"
+    relationship: "background"
+    note: >-
+      The convergence verification below 2^71. The paper uses it to justify the
+      hypothesis that a nontrivial cycle stays at or above D = 2^71. It is not
+      used inside Lean.
+    author_endorsement: "not-contacted"
+  - title: "There are no Collatz m-cycles with m <= 91"
+    authors:
+      - "Christian Hercher"
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Journal of Integer Sequences 26 (2023), Article 23.3.5. The previous
+      published lower bound for the number of odd terms in a nontrivial cycle,
+      to which the paper compares its bound.
+    author_endorsement: "not-contacted"
+  - title: "The 3x+1 problem: new lower bounds on nontrivial cycle lengths"
+    authors:
+      - "Shalom Eliahou"
+    id: "https://doi.org/10.1016/0012-365X(93)90052-U"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Discrete Mathematics 118 (1993) 45-56. The classical argument for cycle
+      length bounds from a verified range.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/pml777/collatz-cycle-bound/tree/v1.0/lean"
+    relationship: "builds-on"
+    note: >-
+      The original Lean 4.19.0 files by the same author, cited by the paper.
+      This repository ports them to Lean v4.37.1 and Mathlib v4.37.1 with the
+      module system, adds docstrings and adds third_grid_bounds. The proofs
+      are otherwise unchanged.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.DS"
+  msc2020:
+    - "11B83"
+    - "37E15"
+    - "11J70"
+
+status:
+  scope: >-
+    The compared statements are in Challenge.lean and are proved in
+    RotatingCut/Step.lean and RotatingCut/Cycle.lean, which Solution.lean
+    imports. There is no sorry, admit, native_decide or custom axiom in the
+    proofs. The band condition and the two finite tests (the fields of
+    Grid), the floor hypothesis and the inequality count(n, x) P < n H are
+    hypotheses. The computations that check the tests for the record grid,
+    Barina's convergence verification and the logarithm bound are outside
+    this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Collatz.RotatingCut.floor"
+      file: "RotatingCut/Step.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.RotatingCut.cycle_bounds"
+      file: "RotatingCut/Cycle.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.RotatingCut.third_grid_bounds"
+      file: "RotatingCut/Cycle.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        The author chose the problem, directed the work, decided what to
+        formalize and takes responsibility for the result.
+    - method: "agent"
+      models: []
+      tool_setup: >-
+        AI agents (large language models) working under the author's direction
+        wrote the original Lean 4.19.0 files together with the paper. A further
+        AI agent ported them to the Lean module system, added
+        third_grid_bounds, wrote the docstrings, README and this file, and ran
+        lake build and lake comparator locally.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The proofs are those of the original files, unchanged except for the
+    module-system header, public sections and the added corollary.
+
+fidelity:
+  divergences: >-
+    The paper's Theorem 1 is stated for any positive floor and any grid that
+    satisfies the band condition and Tests 1 and 2; here these are the fields
+    of the structure Grid, and floor is its integer conclusion
+    n h <= q c_n. The paper's cycles have least period t and k odd terms;
+    cycle_bounds applies to any n with T^n(x) = x for which the hypotheses
+    hold. The inequality k P < t H, which the paper derives from
+    3^k < 2^t and log 2 / log 3 < H / P, is the hypothesis high. The minimum
+    of the cycle being at least D, which the paper derives from Barina's
+    verification below 2^71, is the hypothesis that every iterate is at least
+    D. The finite tests for the record grid are not checked in Lean.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Separate AI agents rebuilt the original Lean 4.19.0 files and checked their
+    axiom lists. The port was built with lake build and checked with
+    lake comparator on Lean v4.37.1. No human expert has reviewed the
+    formalization, and the paper is not peer-reviewed.
+
+alignment:
+  namespace: "Collatz.RotatingCut"
+  statements:
+    - source: "Theorem 1 (Rotating cuts), last sentence: n h <= q c_n when x_n >= x and the orbit stays at or above D through step n + L"
+      lean: "Collatz.RotatingCut.floor"
+      module: "RotatingCut.Step"
+      status: "proved"
+      note: "The band condition and Tests 1 and 2 are the fields band, high and low of Grid."
+    - source: "Section 3: the length bound from n h <= q c_n, the determinant q H = h P + 1 and k P < t H"
+      lean: "Collatz.RotatingCut.cycle_bounds"
+      module: "RotatingCut.Cycle"
+      status: "proved"
+      note: "k P < t H is the hypothesis high."
+    - source: "Corollary 2 for the record row of Table 1, conditional on the tests, the floor and the logarithm bound"
+      lean: "Collatz.RotatingCut.third_grid_bounds"
+      module: "RotatingCut.Cycle"
+      status: "proved"
+      note: "The determinant of the record row is checked by decide."
+    - source: "Tests 1 and 2 for the record grid"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+      note: "Checked by the programs in https://github.com/pml777/collatz-cycle-bound (folder code/)."
+    - source: "Convergence of every positive integer below 2^71 (Barina 2025)"
+      lean: ""
+      module: ""
+      status: "literature-dependency"
+      note: "Used by the paper to supply the floor hypothesis; not used in Lean."
+    - source: "3^k < 2^t for a positive cycle and log 2 / log 3 < H / P"
+      lean: ""
+      module: ""
+      status: "not-formalized"
+      note: "Used by the paper to supply the hypothesis high."
